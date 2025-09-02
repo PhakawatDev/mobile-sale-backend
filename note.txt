@@ -1,0 +1,15 @@
+npm i inti
+npm i express
+npm i body-parser
+npm i cors
+npm i typescript tsx @types/node
+npx tsc --init
+npm i prisma
+npx Prisma init --datasource-provider mongodb
+npx prisma generate
+
+npm i express --save
+node --watch server.js
+
+npm i jsonwebtoken
+npm i dotenv
