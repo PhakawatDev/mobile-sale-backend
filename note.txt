@@ -13,3 +13,15 @@ node --watch server.js
 
 npm i jsonwebtoken
 npm i dotenv
+
+
+# git
+git init
+git add .
+git commit -m "api"
+git remote add origin https://github.com/PhakawatDev/mobile-sale-backend.git
+git push --set-upstream origin main
+
+# Prisma
+npx prisma generate
+npx prisma db push

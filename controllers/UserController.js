@@ -24,8 +24,8 @@ module.exports = {
                 const token = jwt.sign({ id: user.id }, process.env.SECRET_KEY, { expiresIn: "1d" });
 
                 res.json({ token: token });
-            } catch (error) {
-                res.status(500).json({ message: error.message });
+            } catch (err) {
+                res.status(500).json({ message: err.message });
             }
         }
     }
