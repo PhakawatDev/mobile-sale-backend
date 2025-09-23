@@ -1,0 +1,7 @@
+.npm
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+dist
+*.log
