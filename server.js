@@ -19,6 +19,7 @@ const { ServiceController } = require("./controllers/ServiceController");
 app.use(core());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use('/api/uploads', express.static('uploads'));
 
 app.get("/", (req, res) => {
     res.send("Hello Mobile Sale API");
@@ -40,7 +41,9 @@ app.get("/api/sell/list", SellController.list);
 app.delete("/api/sell/remove/:id", SellController.remove);  
 app.get("/api/sell/confirm", SellController.confirm);
 app.get("/api/sell/updateINSTOCK", SellController.updateINSTOCK);
-app.get("/api/sell/dashboard", SellController.dashboard);
+app.get("/api/sell/dashboard/:year", SellController.dashboard);
+app.get("/api/sell/history", SellController.history);   
+app.get("/api/sell/info/:id", SellController.info); 
 
 //
 //user
@@ -63,9 +66,10 @@ app.get("/api/company/list",CompanyController.list);
 // buy
 //
 app.post("/api/buy/create", ProductController.create);
-app.get("/api/buy/list", ProductController.list);
+app.get("/api/buy/list/:page/:limit", ProductController.list);
 app.put("/api/buy/update/:id", ProductController.update);
 app.delete("/api/buy/remove/:id", ProductController.remove);
+app.post("/api/buy/export", ProductController.exportToExcel);
 
 
 app.listen(port, '0.0.0.0',  () => {

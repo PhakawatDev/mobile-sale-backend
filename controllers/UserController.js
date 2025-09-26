@@ -23,7 +23,7 @@ module.exports = {
 
                 const token = jwt.sign({ id: user.id }, process.env.SECRET_KEY, { expiresIn: "1h" });
 
-                res.json({ token: token });
+                res.json({ token: token , level: user.level });
             } catch (err) {
                 console.error(`signIn error: ${err.message}`)
                 res.status(500).json({ message: err.message });
